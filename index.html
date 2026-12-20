@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e4">
+<title>OPTICS//BOOK · 光学总复习字典</title>
+<link rel="stylesheet" href="./assets/katex/katex.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<script defer src="./assets/katex/katex.min.js"></script>
+<script defer src="./assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="./data/dict.js"></script>
+<script defer src="./js/book.js"></script>
+</head>
+<body data-theme="aurora" data-mode="light">
+<div class="crt" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="prompt">&gt;</span> OPTICS//BOOK <span class="ver">字典</span></div>
+  <div class="topmeta">
+    <a class="badge" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[60分钟↗]</a>
+    <a class="badge" href="./docs/光学小测准备手册.pdf" target="_blank" rel="noopener">[PDF]</a>
+    <button id="modeBtn" class="badge" type="button">[白日]</button>
+    <button id="themeBtn" class="badge" type="button">[配色·极光]</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="主导航">
+  <button data-view="dict" class="on">[字典]</button>
+  <button data-view="about">[说明]</button>
+</nav>
+<main>
+<section id="view-dict" class="view on">
+  <div class="panel book-hero" id="bookHero"></div>
+  <div class="panel">
+    <div class="dict-tools">
+      <input id="search" class="dict-search" type="search" placeholder="搜：半波损失 / 波带片 / 马吕斯 / 4f / 2023 ..." autocomplete="off">
+      <button class="btn" id="clearFilters" type="button">[ 清空筛选 ]</button>
+    </div>
+    <div class="facet-block"><div class="facet-label">12 类线索</div><div class="chips" id="kindFilters"></div></div>
+    <div class="facet-block"><div class="facet-label">章节</div><div class="chips" id="chapterFilters"></div></div>
+    <div class="facet-block"><div class="facet-label">年份 / 其他</div><div class="chips" id="yearFilters"></div><div class="chips" id="specialFilters"></div></div>
+    <div class="result-meta"><span id="resultMeta"></span><span id="masteryMeta" class="dim"></span></div>
+    <div id="entryList" class="entry-grid"></div>
+  </div>
+</section>
+<section id="view-about" class="view">
+  <div class="panel"><div class="panel-head"><span>&gt; 关于//OPTICS_BOOK</span><span class="dim">字典优先 · 其余后补</span></div><div id="aboutBody"></div></div>
+</section>
+</main>
+<div id="detailWrap" class="dict-modal" hidden>
+  <div class="dict-modal-bg" id="detailBg"></div>
+  <article class="dict-detail" id="detail" role="dialog" aria-modal="true" aria-label="词条详情"></article>
+</div>
+<div id="toast" class="toast" hidden></div>
+</body>
+</html>
