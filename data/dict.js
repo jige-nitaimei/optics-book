@@ -2900,5 +2900,212 @@ window.DICT = [
       "X射线",
       "波带片"
     ]
+  },
+  {
+    "id": "q_f",
+    "ch": 1,
+    "kind": "quantity",
+    "title": "焦距 f",
+    "plain": "透镜/球面镜的焦距：物在无穷远时像的位置；薄透镜 1/f 由曲率和折射率决定；球面镜 f=R/2。",
+    "formula": "$\\frac1s+\\frac1{s'}=\\frac1f$",
+    "conditions": "傍轴；薄透镜/球面镜；符号约定。",
+    "why": "焦距是光学系统的“会聚/发散强度”。",
+    "example": "2021 Q11 f=-30cm；2025 Q7 f=-0.70m。",
+    "pitfall": "凹/凸、水中焦距、透镜组 f 的合成；焦距不是物距。",
+    "hot": 4,
+    "related": [
+      "g_lens",
+      "g_mirror"
+    ],
+    "tags": [
+      "焦距",
+      "物理量"
+    ]
+  },
+  {
+    "id": "q_N",
+    "ch": 4,
+    "kind": "quantity",
+    "title": "缝数/刻线总数 N",
+    "plain": "N 缝/光栅的缝数或总刻线数；光栅 N=宽度×刻线密度；分辨 R=mN。",
+    "formula": "$N=W\\cdot n_{\\rm lines},\\quad R=mN$",
+    "conditions": "等距 N 缝；光栅总刻线数；有效照明。",
+    "why": "N 越大主极大越锐，分辨越高。",
+    "example": "2023 Q17 N=9×10^5?；2024 Q15 N=500。",
+    "pitfall": "N 不是级次 m；刻线密度是线/mm；分辨 R=mN。",
+    "hot": 4,
+    "related": [
+      "d_grating",
+      "d_res"
+    ],
+    "tags": [
+      "N",
+      "光栅"
+    ]
+  },
+  {
+    "id": "q_a",
+    "ch": 4,
+    "kind": "quantity",
+    "title": "缝宽 a",
+    "plain": "单缝/每条缝的宽度；单缝包络由 a 决定；d/a 决定缺级。",
+    "formula": "$a\\sin\\theta=m\\lambda\\ (\\text{极小})$",
+    "conditions": "单缝/多缝的缝宽；d 为缝距。",
+    "why": "a 决定单缝包络；d 决定多缝主极大。",
+    "example": "2021 Q2、2024 Q2；光栅缺级。",
+    "pitfall": "a/d 混；a 是缝宽不是缝距。",
+    "hot": 4,
+    "related": [
+      "d_single",
+      "d_missing"
+    ],
+    "tags": [
+      "缝宽",
+      "物理量"
+    ]
+  },
+  {
+    "id": "q_d",
+    "ch": 4,
+    "kind": "quantity",
+    "title": "光栅常数 d / 膜厚 d",
+    "plain": "光栅相邻缝距 d（=1/刻线密度）；薄膜/腔内厚度 d；同一字母不同场景，看上下文。",
+    "formula": "$d=\\frac1{n_{\\rm lines}}$",
+    "conditions": "光栅：d 为缝距；薄膜：d 为膜厚；不要混。",
+    "why": "光栅方程用 d；薄膜光程差用 d。",
+    "example": "2023 Q17 d 由 d sin30=2×600nm；2023 Q16 h=550nm。",
+    "pitfall": "d 随上下文变；刻线密度要取倒数；膜厚 h/d 不要混。",
+    "hot": 4,
+    "related": [
+      "d_grating",
+      "i_thin"
+    ],
+    "tags": [
+      "d",
+      "物理量"
+    ]
+  },
+  {
+    "id": "q_R",
+    "ch": 4,
+    "kind": "quantity",
+    "title": "分辨本领 R / 反射率 R",
+    "plain": "分辨 R=λ/Δλ=mN；反射率 R 是光强比；同一字母，两种含义。",
+    "formula": "$R_{\\rm res}=mN,\\quad R_{\\rm refl}=\\frac{I_r}{I_i}$",
+    "conditions": "光栅分辨/圆孔；膜/镜的反射率。",
+    "why": "分辨是“分清两条线”；反射率是“反射多少光”。",
+    "example": "2023 Q17 R=mN；2023 Q16 银膜 R=0.95。",
+    "pitfall": "不要混；分辨 R 无量纲；反射率 0–1。",
+    "hot": 3,
+    "related": [
+      "d_res",
+      "i_fp"
+    ],
+    "tags": [
+      "分辨",
+      "物理量"
+    ]
+  },
+  {
+    "id": "q_eV",
+    "ch": 7,
+    "kind": "quantity",
+    "title": "eV 与 J",
+    "plain": "1 eV=1.60×10⁻¹⁹ J；光电/量子题常用 eV。",
+    "formula": "$1\\ \\mathrm{eV}=1.60\\times10^{-19}\\ \\mathrm J$",
+    "conditions": "能量单位换算；h 用 J·s。",
+    "why": "课堂/题常给 eV，公式用 SI 时要换。",
+    "example": "2023 Q5 30eV/10eV；2021 Q9 黑体。",
+    "pitfall": "eV 不是电压；1eV 对应 1.6e-19J；hν 用 J。",
+    "hot": 3,
+    "related": [
+      "q_photo",
+      "q_photon"
+    ],
+    "tags": [
+      "能量",
+      "单位"
+    ]
+  },
+  {
+    "id": "q_theta",
+    "ch": 0,
+    "kind": "quantity",
+    "title": "角度/弧度",
+    "plain": "干涉/衍射角 θ 用弧度；sinθ 小角≈θ；度/弧度换算。",
+    "formula": "$1^\\circ=\\frac{\\pi}{180}\\ \\mathrm{rad}$",
+    "conditions": "从法线量；θ 与 i 对应；小角。",
+    "why": "相位/光程用弧度；题目有时给度。",
+    "example": "2023 Q17 30°；2025 Q8 53.1°。",
+    "pitfall": "度/弧度混；从法线/界面；全反射角。",
+    "hot": 3,
+    "related": [
+      "m_units"
+    ],
+    "tags": [
+      "角度",
+      "物理量"
+    ]
+  },
+  {
+    "id": "w_standing",
+    "ch": 2,
+    "kind": "concept",
+    "title": "驻波/相向波叠加",
+    "plain": "两列同频、同偏振、相向传播的波叠加成驻波：E=2E0coskx cosωt；波节/波腹。",
+    "formula": "$E=2E_0\\cos kx\\cos\\omega t$",
+    "conditions": "同频、等幅、相向、同偏振。",
+    "why": "相干叠加的驻波解；节点处始终为零。",
+    "example": "复习指导/教材；5 套期末不作为主计算。",
+    "pitfall": "不是所有相向波都驻波（要等幅同频同偏振）；驻波不传播能量。",
+    "hot": 2,
+    "related": [
+      "w_complex"
+    ],
+    "tags": [
+      "驻波",
+      "波动"
+    ]
+  },
+  {
+    "id": "d_angular",
+    "ch": 4,
+    "kind": "formula",
+    "title": "光栅角色散",
+    "plain": "dθ/dλ=m/(d cosθ)；角色散越大，同样 Δλ 分得越开。",
+    "formula": "$\\frac{d\\theta}{d\\lambda}=\\frac{m}{d\\cos\\theta}$",
+    "conditions": "光栅、固定级次；近主极大；小角/近似。",
+    "why": "对光栅方程求导；m 越大/ d 越小色散越大。",
+    "example": "2023 Q17 色散/分辨；2024 Q15。",
+    "pitfall": "与分辨 R=mN 不同；色散是“分得开”，分辨是“分得清”；cosθ。",
+    "hot": 3,
+    "related": [
+      "d_grating",
+      "d_res"
+    ],
+    "tags": [
+      "色散",
+      "光栅"
+    ]
+  },
+  {
+    "id": "me_review",
+    "ch": 0,
+    "kind": "method",
+    "title": "1/3/7 天回看",
+    "plain": "新学当天、第 3 天、第 7 天各回看一次；只回看错题/未掌握；每次先合上书。",
+    "conditions": "间隔重复；按“未掌握”筛选；不要重抄。",
+    "why": "遗忘曲线；间隔检索比重复阅读有效。",
+    "example": "每天 10 分钟；D1/D3/D7。",
+    "pitfall": "只看不写＝无效；错题本不是抄答案；间隔别拖到 14 天。",
+    "hot": 5,
+    "related": [
+      "me_err",
+      "me_mastery"
+    ],
+    "tags": [
+      "方法",
+      "复习"
+    ]
   }
 ];
