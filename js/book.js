@@ -50,7 +50,7 @@ function matches(e){
 function renderHero(){
   var box=$('#bookHero');if(!box)return;
   var mastered=D.filter(function(e){return masteryOf(e.id)>=2;}).length;
-  box.innerHTML='<div class="hero-kicker">// OPTICS BOOK // DICTIONARY</div><h1>光学总复习字典</h1><div class="hero-sub">按 12 类线索找：概念 / 公式 / 模型 / 条件 / 物理量 / 数学 / 方法 / 易错 / 图解 / 实验 / 真题 / 推导。<br>每条含：一句话、公式与条件、为什么、例子、坑、关联；130 个词条，覆盖 7 章 + 傅里叶 + 数学工具。</div><div class="hero-stats"><span class="hero-stat"><b>'+D.length+'</b>词条</span><span class="hero-stat"><b>12</b>类线索</span><span class="hero-stat"><b>9</b>个章节</span><span class="hero-stat"><b>'+mastered+'</b>已掌握</span></div><div class="hero-links"><a class="badge" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[60分钟急救↗]</a><a class="badge" href="./docs/光学小测准备手册.pdf" target="_blank" rel="noopener">[19页手册 PDF]</a><a class="badge" href="#entry=me_60">[先看：60分钟路线]</a></div>';
+  box.innerHTML='<div class="hero-kicker">// OPTICS BOOK // DICTIONARY</div><h1>光学总复习字典</h1><div class="hero-sub">按 12 类线索找：概念 / 公式 / 模型 / 条件 / 物理量 / 数学 / 方法 / 易错 / 图解 / 实验 / 真题 / 推导。<br>每条含：一句话、公式与条件、为什么、例子、坑、关联；140 个词条，覆盖 7 章 + 傅里叶 + 数学工具。</div><div class="hero-stats"><span class="hero-stat"><b>'+D.length+'</b>词条</span><span class="hero-stat"><b>12</b>类线索</span><span class="hero-stat"><b>9</b>个章节</span><span class="hero-stat"><b>'+mastered+'</b>已掌握</span></div><div class="hero-links"><a class="badge" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[60分钟急救↗]</a><a class="badge" href="./docs/光学小测准备手册.pdf" target="_blank" rel="noopener">[19页手册 PDF]</a><a class="badge" href="#entry=me_60">[先看：60分钟路线]</a><button class="badge" id="randomBtn" type="button">[随机复习]</button></div>';
 }
 function renderFilters(){
   var k=$('#kindFilters');if(k){
@@ -114,19 +114,45 @@ function openDetail(id,push){
 }
 function closeDetail(){var w=$('#detailWrap');if(w)w.hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 function renderAll(){renderHero();renderFilters();renderList();}
+function renderPlan(){
+  var box=$('#planBody');if(!box)return;
+  var P=window.OPTICS_PLAN||[],daily=window.OPTICS_DAILY||[];
+  state.plan=state.plan||{};
+  var doneN=0;P.forEach(function(p){if(state.plan[String(p.day)])doneN++;});
+  function card(p){
+    var done=!!state.plan[String(p.day)];
+    return '<div class="plan-card'+(done?' done':'')+'"><div class="pc-head"><div><div class="plan-day">DAY '+p.day+' · '+esc(p.phase)+'</div><div class="plan-title">'+esc(p.title)+'</div></div><div class="plan-min">'+p.minutes+' 分钟</div></div><ul class="plan-tasks">'+(p.tasks||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul><div class="plan-entries">'+(p.entries||[]).map(function(id){var e=byId[id];return e?'<button class="rel-btn" data-entry="'+id+'">'+esc(e.title)+'</button>':'';}).join('')+'</div><div class="plan-check">✓ '+esc(p.check)+'</div><label class="plan-check-label"><input type="checkbox" data-day="'+p.day+'" '+(done?'checked':'')+'> 今天完成</label></div>';
+  }
+  var html='<div class="plan-progress">已完成 <b>'+doneN+' / '+P.length+' 天</b> · 每天 60–100 分钟；先做任务，再打勾。</div>';
+  html+='<div class="daily-loop">'+daily.map(function(d){return '<div><b>'+esc(d.time)+'</b> · '+esc(d.what)+'</div>';}).join('')+'</div>';
+  html+='<div class="callout">只剩 7 天：只做 D1 公式/几何、D3 薄膜、D4 迈克尔逊/FP、D6 单缝、D7 光栅、D8 波带片、D10 偏振。4f 只认图，不要当主线。</div>';
+  var groups=[['第一周 · 地基',P.filter(function(p){return p.day<=7;})],['第二周 · 重点 / 套卷',P.filter(function(p){return p.day>7;})]];
+  groups.forEach(function(g){if(!g[1].length)return;html+='<div class="plan-week">'+g[0]+'</div><div class="plan-grid">'+g[1].map(card).join('')+'</div>';});
+  box.innerHTML=html;
+  $$('#planBody input[data-day]').forEach(function(cb){cb.addEventListener('change',function(){state.plan[cb.dataset.day]=cb.checked;save();renderPlan();toast(cb.checked?'Day '+cb.dataset.day+' 完成':'已取消');});});
+  $$('#planBody [data-entry]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.dataset.entry,true);});});
+}
+function renderLabs(){
+  var box=$('#labBody');if(!box)return;
+  var labs=(window.LABS&&window.LABS.list)?window.LABS.list():[];
+  if(!labs.length){box.innerHTML='<div class="no-result">实验室加载失败。</div>';return;}
+  box.innerHTML='<div class="lab-grid">'+labs.map(function(l){return '<div class="lab-page-card"><h3>'+esc(l.title)+'</h3><p>'+esc(l.note||'')+'</p><div id="lab-'+l.id+'"></div></div>';}).join('')+'</div><div class="callout">这些图和字典里的“互动”是同一套；想先看某个词条，回字典点“有互动”。<a class="btn" href="./lab/fresnel.html" target="_blank" rel="noopener">[ 菲涅尔实验室 ]</a></div>';
+  labs.forEach(function(l){var host=document.getElementById('lab-'+l.id);if(host)window.LABS.mount(host,l.id);});
+}
+function randomReview(){var pool=D.filter(function(e){return masteryOf(e.id)<2;});if(!pool.length){toast('全部已掌握，很棒');return;}var e=pool[Math.floor(Math.random()*pool.length)];openDetail(e.id,true);}
 function renderAbout(){
   var box=$('#aboutBody');if(!box)return;
-  box.innerHTML='<div class="about"><p><b>这是“光学总复习网页”的第一块：字典。</b>先把资料范围内的概念、公式、模型、条件、物理量、数学工具、方法、易错、图解、实验、真题、推导，做成可以按线索查找和掌握的词条。两周计划、章节正文、互动实验室、真题整卷会在后续升级里接进来；旧 60 分钟急救站保持不动。</p><h3>收录范围</h3><ul><li>5 套 A 卷 2021–2025；2021 参考答案；</li><li>USTC《光学复习指导》Fall 2020（7 章基本要求/专题/作业/模拟）；</li><li>赵凯华、钟锡华《光学（重排本）》的章节与符号；</li><li>27 题作业（4f/正弦光栅/空间频率）；</li><li>19 页《光学小测准备手册》和旧 60 分钟站。</li></ul><h3>原卷（放在词条里对照）</h3><div class="detail-links"><a class="btn" href="./papers/2021秋光学A期末考试试卷及答案.pdf" target="_blank" rel="noopener">2021 卷+答案</a><a class="btn" href="./papers/2022秋光学A期末考试试题.pdf" target="_blank" rel="noopener">2022</a><a class="btn" href="./papers/2023秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2023</a><a class="btn" href="./papers/2024秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2024</a><a class="btn" href="./papers/25FaOpticsAfinal.pdf" target="_blank" rel="noopener">2025</a></div><h3>怎么用</h3><ol><li>先按“12 类线索/章节/年份”筛；</li><li>点词条看“一句话→公式→条件→为什么→例子→坑→关联”；</li><li>标记掌握度：0 未学 / 1 看过 / 2 会做 / 3 能讲；</li><li>隔 1/3/7 天回看“未掌握”的词条；</li><li>先看高频 5/5，再看低频 4f。</li></ol><h3>后续升级路线</h3><div class="roadmap"><div class="rm"><b>1 · 字典</b><br>当前：130 词条、12 线索、搜索、筛选、掌握度、关联、图解、21 条带互动实验室。</div><div class="rm"><b>2 · 两周计划 + 章节</b><br>接 14 天计划、每章正文/推导、每日打卡。</div><div class="rm"><b>3 · 互动 + 真题</b><br>接 5 套卷整卷、互动实验室、模考/错题。</div></div><h3>边界</h3><ul><li>词条是“资料范围内的复习地图”，不是教材全文；引用以教材/题目为准。</li><li>2021 答案为原卷；其余例子/答案是按题面整理；扫描卷 OCR 可能有字形误差。</li><li>5 套期末未把傅里叶 4f 当主计算；字典中仍保留，但标“低频”。</li><li>不替代手算；公式/单位/半波损失/符号要自己写。</li></ul><div class="callout">下一步优先：先把 130 词条里所有“高频 5/5”标记为 2/3；再用“未掌握”筛选做二轮。</div></div>';
+  box.innerHTML='<div class="about"><p><b>这是“光学总复习网页”的第一块：字典。</b>先把资料范围内的概念、公式、模型、条件、物理量、数学工具、方法、易错、图解、实验、真题、推导，做成可以按线索查找和掌握的词条。14 天计划与 9 类互动实验室已接进来；章节正文、整卷模考/错题本继续后续升级；旧 60 分钟急救站保持不动。</p><h3>收录范围</h3><ul><li>5 套 A 卷 2021–2025；2021 参考答案；</li><li>USTC《光学复习指导》Fall 2020（7 章基本要求/专题/作业/模拟）；</li><li>赵凯华、钟锡华《光学（重排本）》的章节与符号；</li><li>27 题作业（4f/正弦光栅/空间频率）；</li><li>19 页《光学小测准备手册》和旧 60 分钟站。</li></ul><h3>原卷（放在词条里对照）</h3><div class="detail-links"><a class="btn" href="./papers/2021秋光学A期末考试试卷及答案.pdf" target="_blank" rel="noopener">2021 卷+答案</a><a class="btn" href="./papers/2022秋光学A期末考试试题.pdf" target="_blank" rel="noopener">2022</a><a class="btn" href="./papers/2023秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2023</a><a class="btn" href="./papers/2024秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2024</a><a class="btn" href="./papers/25FaOpticsAfinal.pdf" target="_blank" rel="noopener">2025</a></div><h3>怎么用</h3><ol><li>先按“12 类线索/章节/年份”筛；</li><li>点词条看“一句话→公式→条件→为什么→例子→坑→关联”；</li><li>标记掌握度：0 未学 / 1 看过 / 2 会做 / 3 能讲；</li><li>隔 1/3/7 天回看“未掌握”的词条；</li><li>先看高频 5/5，再看低频 4f。</li></ol><h3>后续升级路线</h3><div class="roadmap"><div class="rm"><b>1 · 字典</b><br>当前：140 词条、14 天计划、9 类互动实验室、搜索筛选掌握度。</div><div class="rm"><b>2 · 两周计划 + 章节</b><br>接 14 天计划、每章正文/推导、每日打卡。</div><div class="rm"><b>3 · 互动 + 真题</b><br>接 5 套卷整卷、互动实验室、模考/错题。</div></div><h3>边界</h3><ul><li>词条是“资料范围内的复习地图”，不是教材全文；引用以教材/题目为准。</li><li>2021 答案为原卷；其余例子/答案是按题面整理；扫描卷 OCR 可能有字形误差。</li><li>5 套期末未把傅里叶 4f 当主计算；字典中仍保留，但标“低频”。</li><li>不替代手算；公式/单位/半波损失/符号要自己写。</li></ul><div class="callout">下一步优先：先把 140 词条里所有“高频 5/5”标记为 2/3；再用“未掌握”筛选做二轮。</div></div>';
 }
 function init(){
   D.forEach(function(e){byId[e.id]=e;});
   load();currentTheme=state.theme||'aurora';currentMode=state.mode||'light';applyTheme(currentTheme,false);applyMode(currentMode,false);
   var tb=$('#themeBtn');if(tb)tb.addEventListener('click',function(){var i=0;THEMES.forEach(function(t,k){if(t.id===currentTheme)i=k;});applyTheme(THEMES[(i+1)%THEMES.length].id,true);});
   var mb=$('#modeBtn');if(mb)mb.addEventListener('click',function(){applyMode(currentMode==='light'?'dark':'light',true);});
-  $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});$$('section.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v);});if(v==='about')renderAbout();window.scrollTo({top:0,behavior:'smooth'});});});
+  $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});$$('section.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v);});if(v==='about')renderAbout();if(v==='plan')renderPlan();if(v==='labs')renderLabs();window.scrollTo({top:0,behavior:'smooth'});});});
   var si=$('#search');if(si)si.addEventListener('input',function(){F.q=si.value;renderList();});
   var cf=$('#clearFilters');if(cf)cf.addEventListener('click',function(){F={kind:'all',ch:'all',year:'all',fig:false,hot:false,interactive:false,masteryMode:'all',q:''};if(si)si.value='';renderAll();toast('筛选已清空');});
-  var bg=$('#detailBg');if(bg)bg.addEventListener('click',closeDetail);
+  var bg=$('#detailBg');if(bg)bg.addEventListener('click',closeDetail);document.addEventListener('click',function(e){if(e.target&&e.target.id==='randomBtn')randomReview();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail();});
   window.addEventListener('hashchange',function(){var m=location.hash.match(/^#entry=(.+)/);if(m)openDetail(decodeURIComponent(m[1]),false);else closeDetail();});
   renderAll();renderAbout();
