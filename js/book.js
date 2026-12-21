@@ -50,7 +50,7 @@ function matches(e){
 function renderHero(){
   var box=$('#bookHero');if(!box)return;
   var mastered=D.filter(function(e){return masteryOf(e.id)>=2;}).length;
-  box.innerHTML='<div class="hero-kicker">// OPTICS BOOK // DICTIONARY</div><h1>光学总复习字典</h1><div class="hero-sub">按 12 类线索找：概念 / 公式 / 模型 / 条件 / 物理量 / 数学 / 方法 / 易错 / 图解 / 实验 / 真题 / 推导。<br>每条含：一句话、公式与条件、为什么、例子、坑、关联；140 个词条，覆盖 7 章 + 傅里叶 + 数学工具。</div><div class="hero-stats"><span class="hero-stat"><b>'+D.length+'</b>词条</span><span class="hero-stat"><b>12</b>类线索</span><span class="hero-stat"><b>9</b>个章节</span><span class="hero-stat"><b>'+mastered+'</b>已掌握</span></div><div class="hero-links"><a class="badge" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[60分钟急救↗]</a><a class="badge" href="./docs/光学小测准备手册.pdf" target="_blank" rel="noopener">[19页手册 PDF]</a><a class="badge" href="#entry=me_60">[先看：60分钟路线]</a><button class="badge" id="randomBtn" type="button">[随机复习]</button></div>';
+  box.innerHTML='<div class="hero-kicker">// OPTICS BOOK // DICTIONARY</div><h1>光学总复习字典</h1><div class="hero-sub">按 12 类线索找：概念 / 公式 / 模型 / 条件 / 物理量 / 数学 / 方法 / 易错 / 图解 / 实验 / 真题 / 推导。<br>每条含：一句话、公式与条件、为什么、例子、坑、关联；155 个词条，覆盖 7 章 + 傅里叶 + 数学工具。</div><div class="hero-stats"><span class="hero-stat"><b>'+D.length+'</b>词条</span><span class="hero-stat"><b>12</b>类线索</span><span class="hero-stat"><b>9</b>个章节</span><span class="hero-stat"><b>'+mastered+'</b>已掌握</span></div><div class="hero-links"><a class="badge" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[60分钟急救↗]</a><a class="badge" href="./docs/光学小测准备手册.pdf" target="_blank" rel="noopener">[19页手册 PDF]</a><a class="badge" href="#entry=me_60">[先看：60分钟路线]</a><button class="badge" id="randomBtn" type="button">[随机复习]</button></div>';
 }
 function renderFilters(){
   var k=$('#kindFilters');if(k){
@@ -114,6 +114,31 @@ function openDetail(id,push){
 }
 function closeDetail(){var w=$('#detailWrap');if(w)w.hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 function renderAll(){renderHero();renderFilters();renderList();}
+var quizOnlyWrong=false;
+function renderChapters(){
+  var box=$('#chapterBody');if(!box)return;
+  var C=window.OPTICS_CHAPTERS||[];
+  function links(ids){return (ids||[]).map(function(id){var e=byId[id];return e?'<button class="rel-btn" data-entry="'+id+'">'+esc(e.title)+'</button>':'';}).join('');}
+  box.innerHTML='<div class="chapter-grid">'+C.map(function(c){return '<div class="chapter-card"><div class="chapter-head"><h3>第'+c.id+'章 · '+esc(c.name)+'</h3><span class="ch-weight">'+esc(c.weight||'')+'</span></div><div class="chapter-intro">'+esc(c.intro||'')+'</div><div class="chapter-block"><b>必会</b>'+links(c.must)+'</div><div class="chapter-block"><b>易错</b>'+links(c.traps)+'</div><div class="detail-links"><button class="btn" data-chap="'+c.id+'">[ 进字典看全章 ]</button></div></div>';}).join('')+'</div>';
+  $$('#chapterBody [data-entry]').forEach(function(b){b.addEventListener('click',function(){openDetail(b.dataset.entry,true);});});
+  $$('#chapterBody [data-chap]').forEach(function(b){b.addEventListener('click',function(){F.ch=b.dataset.chap;F.kind='all';F.q='';F.year='all';F.fig=false;F.hot=false;F.interactive=false;F.masteryMode='all';var si=$('#search');if(si)si.value='';renderAll();var t=$('#tabs button[data-view="dict"]');if(t)t.click();});});
+}
+function renderQuiz(){
+  var box=$('#quizBody');if(!box)return;
+  var Q=window.OPTICS_QUIZ||[];state.quiz=state.quiz||{};
+  var answered=0,correct=0;
+  Q.forEach(function(q){if(state.quiz[q.id]){answered++;if(state.quiz[q.id].sel===q.ans)correct++;}});
+  var wrong=answered-correct;
+  var list=Q.filter(function(q){return !quizOnlyWrong||(state.quiz[q.id]&&state.quiz[q.id].sel!==q.ans);});
+  var html='<div class="quiz-head"><span>已答 <b>'+answered+'</b> / '+Q.length+' · 正确 <b>'+correct+'</b> · 错题 <b>'+wrong+'</b></span><span>点击选项即判；错题自动记在本机</span></div>';
+  html+='<div class="quiz-tools"><button class="btn'+(quizOnlyWrong?' on':'')+'" id="quizWrongBtn" type="button">[ 只看错题 '+wrong+' ]</button><button class="btn" id="quizResetBtn" type="button">[ 重置小测 ]</button><a class="btn" href="https://jige-nitaimei.github.io/optics-sprint/" target="_blank" rel="noopener">[ 旧60分钟站 ]</a></div>';
+  if(!list.length){html+='<div class="no-result">'+(quizOnlyWrong?'当前没有错题。':'没有题目。')+'</div>';}
+  html+=list.map(function(q){var rec=state.quiz[q.id];var answeredQ=!!rec;var sel=rec?rec.sel:-1;var opts=(q.options||[]).map(function(o,i){var cls='';if(answeredQ){if(i===q.ans)cls=' ok';else if(i===sel)cls=' bad';}else if(i===sel)cls=' sel';return '<button class="q-option'+cls+'" data-q="'+q.id+'" data-opt="'+i+'" '+(answeredQ?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>';}).join('');var exp=answeredQ?'<div class="quiz-exp"><b>答案：'+String.fromCharCode(65+q.ans)+'. '+esc((q.options||[])[q.ans]||'')+'</b><br>'+esc(q.exp||'')+'</div>':'';return '<div class="quiz-card"><div class="quiz-meta">'+esc(q.source||'')+' · 第'+q.ch+'章</div><div class="quiz-q">'+esc(q.q||'')+'</div>'+opts+exp+'</div>';}).join('');
+  box.innerHTML=html;
+  var wb=$('#quizWrongBtn');if(wb)wb.addEventListener('click',function(){quizOnlyWrong=!quizOnlyWrong;renderQuiz();});
+  var rb=$('#quizResetBtn');if(rb)rb.addEventListener('click',function(){if(confirm('清空 16 题的小测记录？')){state.quiz={};save();quizOnlyWrong=false;renderQuiz();}});
+  $$('#quizBody .q-option').forEach(function(b){b.addEventListener('click',function(){var y=window.scrollY;state.quiz[b.dataset.q]={sel:parseInt(b.dataset.opt,10)};save();renderQuiz();window.scrollTo(0,y);});});
+}
 function renderPlan(){
   var box=$('#planBody');if(!box)return;
   var P=window.OPTICS_PLAN||[],daily=window.OPTICS_DAILY||[];
@@ -142,14 +167,14 @@ function renderLabs(){
 function randomReview(){var pool=D.filter(function(e){return masteryOf(e.id)<2;});if(!pool.length){toast('全部已掌握，很棒');return;}var e=pool[Math.floor(Math.random()*pool.length)];openDetail(e.id,true);}
 function renderAbout(){
   var box=$('#aboutBody');if(!box)return;
-  box.innerHTML='<div class="about"><p><b>这是“光学总复习网页”的第一块：字典。</b>先把资料范围内的概念、公式、模型、条件、物理量、数学工具、方法、易错、图解、实验、真题、推导，做成可以按线索查找和掌握的词条。14 天计划与 9 类互动实验室已接进来；章节正文、整卷模考/错题本继续后续升级；旧 60 分钟急救站保持不动。</p><h3>收录范围</h3><ul><li>5 套 A 卷 2021–2025；2021 参考答案；</li><li>USTC《光学复习指导》Fall 2020（7 章基本要求/专题/作业/模拟）；</li><li>赵凯华、钟锡华《光学（重排本）》的章节与符号；</li><li>27 题作业（4f/正弦光栅/空间频率）；</li><li>19 页《光学小测准备手册》和旧 60 分钟站。</li></ul><h3>原卷（放在词条里对照）</h3><div class="detail-links"><a class="btn" href="./papers/2021秋光学A期末考试试卷及答案.pdf" target="_blank" rel="noopener">2021 卷+答案</a><a class="btn" href="./papers/2022秋光学A期末考试试题.pdf" target="_blank" rel="noopener">2022</a><a class="btn" href="./papers/2023秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2023</a><a class="btn" href="./papers/2024秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2024</a><a class="btn" href="./papers/25FaOpticsAfinal.pdf" target="_blank" rel="noopener">2025</a></div><h3>怎么用</h3><ol><li>先按“12 类线索/章节/年份”筛；</li><li>点词条看“一句话→公式→条件→为什么→例子→坑→关联”；</li><li>标记掌握度：0 未学 / 1 看过 / 2 会做 / 3 能讲；</li><li>隔 1/3/7 天回看“未掌握”的词条；</li><li>先看高频 5/5，再看低频 4f。</li></ol><h3>后续升级路线</h3><div class="roadmap"><div class="rm"><b>1 · 字典</b><br>当前：140 词条、14 天计划、9 类互动实验室、搜索筛选掌握度。</div><div class="rm"><b>2 · 两周计划 + 章节</b><br>接 14 天计划、每章正文/推导、每日打卡。</div><div class="rm"><b>3 · 互动 + 真题</b><br>接 5 套卷整卷、互动实验室、模考/错题。</div></div><h3>边界</h3><ul><li>词条是“资料范围内的复习地图”，不是教材全文；引用以教材/题目为准。</li><li>2021 答案为原卷；其余例子/答案是按题面整理；扫描卷 OCR 可能有字形误差。</li><li>5 套期末未把傅里叶 4f 当主计算；字典中仍保留，但标“低频”。</li><li>不替代手算；公式/单位/半波损失/符号要自己写。</li></ul><div class="callout">下一步优先：先把 140 词条里所有“高频 5/5”标记为 2/3；再用“未掌握”筛选做二轮。</div></div>';
+  box.innerHTML='<div class="about"><p><b>这是“光学总复习网页”的第一块：字典。</b>先把资料范围内的概念、公式、模型、条件、物理量、数学工具、方法、易错、图解、实验、真题、推导，做成可以按线索查找和掌握的词条。14 天计划、章节总览、16 题小测/错题本、9 类互动实验室已接进来；整卷模考/章节正文继续后续升级；旧 60 分钟急救站保持不动。</p><h3>收录范围</h3><ul><li>5 套 A 卷 2021–2025；2021 参考答案；</li><li>USTC《光学复习指导》Fall 2020（7 章基本要求/专题/作业/模拟）；</li><li>赵凯华、钟锡华《光学（重排本）》的章节与符号；</li><li>27 题作业（4f/正弦光栅/空间频率）；</li><li>19 页《光学小测准备手册》和旧 60 分钟站。</li></ul><h3>原卷（放在词条里对照）</h3><div class="detail-links"><a class="btn" href="./papers/2021秋光学A期末考试试卷及答案.pdf" target="_blank" rel="noopener">2021 卷+答案</a><a class="btn" href="./papers/2022秋光学A期末考试试题.pdf" target="_blank" rel="noopener">2022</a><a class="btn" href="./papers/2023秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2023</a><a class="btn" href="./papers/2024秋光学A期末考试试卷.pdf" target="_blank" rel="noopener">2024</a><a class="btn" href="./papers/25FaOpticsAfinal.pdf" target="_blank" rel="noopener">2025</a></div><h3>怎么用</h3><ol><li>先按“12 类线索/章节/年份”筛；</li><li>点词条看“一句话→公式→条件→为什么→例子→坑→关联”；</li><li>标记掌握度：0 未学 / 1 看过 / 2 会做 / 3 能讲；</li><li>隔 1/3/7 天回看“未掌握”的词条；</li><li>先看高频 5/5，再看低频 4f。</li></ol><h3>后续升级路线</h3><div class="roadmap"><div class="rm"><b>1 · 字典</b><br>当前：155 词条、12 线索、14 天计划、章节总览、16 题小测/错题本、9 类互动实验室。</div><div class="rm"><b>2 · 两周计划 + 章节</b><br>接 14 天计划、每章正文/推导、每日打卡。</div><div class="rm"><b>3 · 互动 + 真题</b><br>接 5 套卷整卷、互动实验室、模考/错题。</div></div><h3>边界</h3><ul><li>词条是“资料范围内的复习地图”，不是教材全文；引用以教材/题目为准。</li><li>2021 答案为原卷；其余例子/答案是按题面整理；扫描卷 OCR 可能有字形误差。</li><li>5 套期末未把傅里叶 4f 当主计算；字典中仍保留，但标“低频”。</li><li>不替代手算；公式/单位/半波损失/符号要自己写。</li></ul><div class="callout">下一步优先：先把 155 词条里所有“高频 5/5”标记为 2/3；再用“未掌握”筛选做二轮。</div></div>';
 }
 function init(){
   D.forEach(function(e){byId[e.id]=e;});
   load();currentTheme=state.theme||'aurora';currentMode=state.mode||'light';applyTheme(currentTheme,false);applyMode(currentMode,false);
   var tb=$('#themeBtn');if(tb)tb.addEventListener('click',function(){var i=0;THEMES.forEach(function(t,k){if(t.id===currentTheme)i=k;});applyTheme(THEMES[(i+1)%THEMES.length].id,true);});
   var mb=$('#modeBtn');if(mb)mb.addEventListener('click',function(){applyMode(currentMode==='light'?'dark':'light',true);});
-  $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});$$('section.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v);});if(v==='about')renderAbout();if(v==='plan')renderPlan();if(v==='labs')renderLabs();window.scrollTo({top:0,behavior:'smooth'});});});
+  $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.view===v);});$$('section.view').forEach(function(s){s.classList.toggle('on',s.id==='view-'+v);});if(v==='about')renderAbout();if(v==='plan')renderPlan();if(v==='chapters')renderChapters();if(v==='quiz')renderQuiz();if(v==='labs')renderLabs();window.scrollTo({top:0,behavior:'smooth'});});});
   var si=$('#search');if(si)si.addEventListener('input',function(){F.q=si.value;renderList();});
   var cf=$('#clearFilters');if(cf)cf.addEventListener('click',function(){F={kind:'all',ch:'all',year:'all',fig:false,hot:false,interactive:false,masteryMode:'all',q:''};if(si)si.value='';renderAll();toast('筛选已清空');});
   var bg=$('#detailBg');if(bg)bg.addEventListener('click',closeDetail);document.addEventListener('click',function(e){if(e.target&&e.target.id==='randomBtn')randomReview();});
