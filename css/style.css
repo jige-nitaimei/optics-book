@@ -657,3 +657,27 @@ body[data-mode="light"] .lab-box canvas{background:#fff}
 .lab-page-card h3{font-size:13px;color:var(--green);margin:0 0 2px}
 .lab-page-card p{font-size:11px;color:var(--dim);line-height:1.6;margin:2px 0 4px}
 @media(max-width:760px){.plan-grid,.lab-grid,.daily-loop{grid-template-columns:1fr}}
+
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-card{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--line2);padding:8px 10px}
+.chapter-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chapter-head h3{font-size:14px;color:var(--green);margin:0}
+.ch-weight{font-size:10px;color:var(--yellow)}
+.chapter-intro{font-size:11px;color:var(--dim);line-height:1.7;margin:4px 0}
+.chapter-block{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.7}
+.chapter-block b{color:var(--cyan);font-weight:400;margin-right:4px}
+.chapter-block .rel-btn{margin:2px 3px 0 0}
+.quiz-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--dim);margin-bottom:6px}
+.quiz-head b{color:var(--green);font-size:15px}
+.quiz-tools{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.quiz-card{background:var(--panel2);border:1px solid var(--line);padding:8px 10px;margin-bottom:8px}
+.quiz-meta{font-size:10px;color:var(--cyan)}
+.quiz-q{font-size:13px;line-height:1.7;color:var(--text);margin:3px 0 5px}
+.q-option{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);font:12px/1.6 "Microsoft YaHei",sans-serif;padding:4px 8px;margin:3px 0;cursor:pointer}
+.q-option:hover{border-color:var(--green)}
+.q-option.sel{border-color:var(--cyan)}
+.q-option.ok{border-color:var(--ok);background:rgba(40,180,120,.12)}
+.q-option.bad{border-color:var(--bad);background:rgba(220,70,70,.12)}
+.quiz-exp{font-size:11px;line-height:1.7;border-left:3px solid var(--cyan);padding:4px 8px;margin-top:5px;background:var(--panel);color:var(--dim)}
+.quiz-exp b{color:var(--green)}
+@media(max-width:760px){.chapter-grid{grid-template-columns:1fr}}
