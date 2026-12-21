@@ -77,7 +77,7 @@ window.OPTICS_PLAN = [
   {
     "day": 5,
     "phase": "第一周 · 干涉",
-    "title": "干涉混合 + 2021 小测",
+    "title": "干涉混合 + 2021 自测",
     "minutes": 90,
     "entries": [
       "i_white",
@@ -124,7 +124,7 @@ window.OPTICS_PLAN = [
     "tasks": [
       "光栅 2 题",
       "分辨 2023 Q8",
-      "30 分钟客观题小测"
+      "30 分钟客观题自测"
     ],
     "check": "缺级/R=mN/1.22 会"
   },
