@@ -11,6 +11,8 @@
 <script defer src="./assets/katex/contrib/auto-render.min.js"></script>
 <script defer src="./data/dict.js"></script>
 <script defer src="./data/plan.js"></script>
+<script defer src="./data/chapters.js"></script>
+<script defer src="./data/quiz.js"></script>
 <script defer src="./js/labs.js"></script>
 <script defer src="./js/book.js"></script>
 </head>
@@ -28,6 +30,8 @@
 <nav class="tabs" id="tabs" aria-label="主导航">
   <button data-view="dict" class="on">[字典]</button>
   <button data-view="plan">[14天]</button>
+  <button data-view="chapters">[章节]</button>
+  <button data-view="quiz">[小测]</button>
   <button data-view="labs">[实验室]</button>
   <button data-view="about">[说明]</button>
 </nav>
@@ -51,6 +55,8 @@
 </section>
 <section id="view-plan" class="view"><div class="panel"><div class="panel-head"><span>&gt; 14 天//PLAN</span><span class="dim">先字典，再按天走</span></div><div id="planBody"></div></div></section>
 <section id="view-labs" class="view"><div class="panel"><div class="panel-head"><span>&gt; 互动//LABS</span><span class="dim">拖滑杆 · 看图像</span></div><div id="labBody"></div></div></section>
+<section id="view-chapters" class="view"><div class="panel"><div class="panel-head"><span>&gt; 章节//MAP</span><span class="dim">必会 · 易错 · 互动</span></div><div id="chapterBody"></div></div></section>
+<section id="view-quiz" class="view"><div class="panel"><div class="panel-head"><span>&gt; 16题//QUIZ</span><span class="dim">错题本 · 只重做错题</span></div><div id="quizBody"></div></div></section>
 </main>
 <div id="detailWrap" class="dict-modal" hidden>
   <div class="dict-modal-bg" id="detailBg"></div>
