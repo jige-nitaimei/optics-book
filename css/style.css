@@ -681,3 +681,42 @@ body[data-mode="light"] .lab-box canvas{background:#fff}
 .quiz-exp{font-size:11px;line-height:1.7;border-left:3px solid var(--cyan);padding:4px 8px;margin-top:5px;background:var(--panel);color:var(--dim)}
 .quiz-exp b{color:var(--green)}
 @media(max-width:760px){.chapter-grid{grid-template-columns:1fr}}
+
+.paper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.paper-card{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--line2);padding:8px 10px}
+.paper-year{font-size:15px;color:var(--green);font-weight:700}
+.paper-struct{font-size:10px;color:var(--dim);line-height:1.7}
+.paper-calc{font-size:10px;color:var(--yellow);line-height:1.6;margin:3px 0}
+.paper-note{font-size:10px;color:var(--dim);line-height:1.6}
+.paper-week{font-size:11px;letter-spacing:1px;color:var(--yellow);margin:12px 0 5px;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.calc-card{background:var(--panel2);border:1px solid var(--line);padding:8px 10px;min-width:0}
+.calc-head{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.calc-head h4{font-size:13px;color:var(--green);margin:0}
+.calc-year{font-size:10px;color:var(--cyan)}
+.calc-fig{text-align:center;margin:4px 0}
+.calc-fig img{max-width:100%;max-height:190px;border:1px solid var(--line);background:#fff}
+.calc-prompt{font-size:11px;line-height:1.7;color:var(--dim)}
+.calc-key{font-size:11px;line-height:1.8;color:var(--text);margin-top:3px}
+.calc-answer{font-size:11px;color:var(--ok);margin-top:3px}
+.calc-trap{font-size:10px;color:var(--bad);margin-top:2px;line-height:1.6}
+.calc-rel{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.template-card{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--cyan);padding:8px 10px}
+.template-card h4{font-size:12px;color:var(--green);margin:0 0 2px}
+.template-card ol{margin:3px 0 3px 16px;padding:0}
+.template-card li{font-size:10px;line-height:1.7;color:var(--dim)}
+.template-card .t-when{font-size:10px;color:var(--yellow);line-height:1.6}
+.template-card .t-pit{font-size:10px;color:var(--bad);line-height:1.6;margin-top:3px}
+.cards-details{margin:10px 0 4px;border:1px dashed var(--line2);padding:6px 8px;background:var(--panel2)}
+.cards-details summary{cursor:pointer;font-size:12px;color:var(--cyan);outline:none}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.card-mini{border:1px solid var(--line);background:var(--panel);padding:6px 7px;font-size:10px;line-height:1.6}
+.card-mini b{color:var(--green);font-size:11px}
+.card-mini .cm-ch{color:var(--dim);font-size:9px}
+.card-mini .cm-formula{font-size:11px;margin:2px 0;overflow-x:auto}
+.card-mini .cm-pit{color:var(--bad)}
+.quiz-fig{text-align:center;margin:4px 0}
+.quiz-fig img{max-width:100%;max-height:150px;border:1px solid var(--line);background:#fff}
+@media(max-width:900px){.paper-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.calc-grid,.template-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:1fr}}
