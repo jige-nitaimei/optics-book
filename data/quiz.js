@@ -11,7 +11,8 @@ window.OPTICS_QUIZ = [
       "经过相同膜厚处的光线"
     ],
     "ans": 3,
-    "exp": "等厚干涉：同一级亮/暗纹对应相同膜厚。"
+    "exp": "等厚干涉：同一级亮/暗纹对应相同膜厚。",
+    "fig": "figs/newton.png"
   },
   {
     "id": "q2",
@@ -25,7 +26,8 @@ window.OPTICS_QUIZ = [
       "间距减小"
     ],
     "ans": 1,
-    "exp": "单缝衍射图样在透镜焦面，由衍射角决定；缝平移不改变条纹位置。"
+    "exp": "单缝衍射图样在透镜焦面，由衍射角决定；缝平移不改变条纹位置。",
+    "fig": "figs/fig10-slit-profile.png"
   },
   {
     "id": "q3",
@@ -39,7 +41,8 @@ window.OPTICS_QUIZ = [
       "任意角"
     ],
     "ans": 0,
-    "exp": "两缝出射的偏振必须相同；偏振方向与狭缝平行（0°）时对比度最大。"
+    "exp": "两缝出射的偏振必须相同；偏振方向与狭缝平行（0°）时对比度最大。",
+    "fig": "figs/polarization.png"
   },
   {
     "id": "q4",
@@ -53,7 +56,8 @@ window.OPTICS_QUIZ = [
       "81.0 μm"
     ],
     "ans": 1,
-    "exp": "左/右旋互换需要半波片：δ=π=2πΔn d/λ → d=λ/(2Δn)=590nm/(2×0.0091)=32.4μm。"
+    "exp": "左/右旋互换需要半波片：δ=π=2πΔn d/λ → d=λ/(2Δn)=590nm/(2×0.0091)=32.4μm。",
+    "fig": "figs/polarization.png"
   },
   {
     "id": "q5",
@@ -67,7 +71,8 @@ window.OPTICS_QUIZ = [
       "1.35 mm"
     ],
     "ans": 0,
-    "exp": "介质中波长变短为 1/n，条纹间距 β∝λ → β'=2.69/1.33=2.02mm。"
+    "exp": "介质中波长变短为 1/n，条纹间距 β∝λ → β'=2.69/1.33=2.02mm。",
+    "fig": "figs/fig10-slit-profile.png"
   },
   {
     "id": "q6",
@@ -81,7 +86,8 @@ window.OPTICS_QUIZ = [
       "2.34 μm"
     ],
     "ans": 0,
-    "exp": "Wien 定律 λ_mT=常数；T=307K；λ=480nm×(6000/307)=9.38μm。"
+    "exp": "Wien 定律 λ_mT=常数；T=307K；λ=480nm×(6000/307)=9.38μm。",
+    "fig": "figs/blackbody.png"
   },
   {
     "id": "q7",
@@ -95,7 +101,8 @@ window.OPTICS_QUIZ = [
       "90 mW"
     ],
     "ans": 0,
-    "exp": "往返各 1km，每次 ×1/2；反射 ×0.9；100×0.5×0.9×0.5=22.5mW。"
+    "exp": "往返各 1km，每次 ×1/2；反射 ×0.9；100×0.5×0.9×0.5=22.5mW。",
+    "fig": "figs/photoelectric.png"
   },
   {
     "id": "q8",
@@ -109,7 +116,8 @@ window.OPTICS_QUIZ = [
       "0"
     ],
     "ans": 2,
-    "exp": "I0/2 → ×cos²45=1/2 → I0/4 → ×cos²45=1/2 → I0/8。"
+    "exp": "I0/2 → ×cos²45=1/2 → I0/4 → ×cos²45=1/2 → I0/8。",
+    "fig": "figs/polarization.png"
   },
   {
     "id": "q9",
@@ -123,7 +131,8 @@ window.OPTICS_QUIZ = [
       "45.0°, 4%"
     ],
     "ans": 0,
-    "exp": "tan i_B=1.5 → i_B=56.3°；正入射 R=((1.5−1)/(1.5+1))²=0.04=4%。"
+    "exp": "tan i_B=1.5 → i_B=56.3°；正入射 R=((1.5−1)/(1.5+1))²=0.04=4%。",
+    "fig": "figs/fig3-prism.png"
   },
   {
     "id": "q10",
@@ -137,7 +146,8 @@ window.OPTICS_QUIZ = [
       "米氏、米氏"
     ],
     "ans": 1,
-    "exp": "小颗粒空气分子→瑞利（短波强，夕阳红）；大颗粒水汽/云雾→米氏（各波长近似均匀，白）。"
+    "exp": "小颗粒空气分子→瑞利（短波强，夕阳红）；大颗粒水汽/云雾→米氏（各波长近似均匀，白）。",
+    "fig": "figs/blackbody.png"
   },
   {
     "id": "q11",
@@ -151,7 +161,8 @@ window.OPTICS_QUIZ = [
       "6.55"
     ],
     "ans": 3,
-    "exp": "T∝1/λ_m；总功率∝T^4 → (800/500)^4=6.55。"
+    "exp": "T∝1/λ_m；总功率∝T^4 → (800/500)^4=6.55。",
+    "fig": "figs/blackbody.png"
   },
   {
     "id": "q12",
@@ -165,7 +176,8 @@ window.OPTICS_QUIZ = [
       "41.2°"
     ],
     "ans": 0,
-    "exp": "Brewster：tan i_B=1.33 → i_B=53.1°。"
+    "exp": "Brewster：tan i_B=1.33 → i_B=53.1°。",
+    "fig": "figs/fig3-prism.png"
   },
   {
     "id": "q13",
@@ -179,7 +191,8 @@ window.OPTICS_QUIZ = [
       "15m（镜后）"
     ],
     "ans": 0,
-    "exp": "凸面镜 f=−R/2=−0.70m；1/15+1/s'=−1/0.70 → s'≈−0.669m，镜后虚像。"
+    "exp": "凸面镜 f=−R/2=−0.70m；1/15+1/s'=−1/0.70 → s'≈−0.669m，镜后虚像。",
+    "fig": "figs/fig13-imaging.png"
   },
   {
     "id": "q14",
@@ -193,7 +206,8 @@ window.OPTICS_QUIZ = [
       "2.7 m"
     ],
     "ans": 0,
-    "exp": "θ=1.22λ/D=1.22×550e−9/5e−3=1.34e−4 rad；d=Lθ=2e5×1.34e−4≈26.8m。"
+    "exp": "θ=1.22λ/D=1.22×550e−9/5e−3=1.34e−4 rad；d=Lθ=2e5×1.34e−4≈26.8m。",
+    "fig": "figs/fig6-airy-rule.png"
   },
   {
     "id": "q15",
@@ -207,7 +221,8 @@ window.OPTICS_QUIZ = [
       "I0/16"
     ],
     "ans": 3,
-    "exp": "I=I0e^{−αd}；半值厚度 d 后每 d 减半；4d → (1/2)^4=1/16。"
+    "exp": "I=I0e^{−αd}；半值厚度 d 后每 d 减半；4d → (1/2)^4=1/16。",
+    "fig": "figs/photoelectric.png"
   },
   {
     "id": "q16",
@@ -221,6 +236,7 @@ window.OPTICS_QUIZ = [
       "8"
     ],
     "ans": 2,
-    "exp": "hc/λ−W=30；hc/(2λ)−W=10 → hc/(2λ)=20 → hc/λ=40；W=10 → λmax=hc/W=4λ。"
+    "exp": "hc/λ−W=30；hc/(2λ)−W=10 → hc/(2λ)=20 → hc/λ=40；W=10 → λmax=hc/W=4λ。",
+    "fig": "figs/photoelectric.png"
   }
 ];
