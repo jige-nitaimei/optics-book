@@ -3107,5 +3107,324 @@ window.DICT = [
       "方法",
       "复习"
     ]
+  },
+  {
+    "id": "g_optical_path",
+    "ch": 1,
+    "kind": "concept",
+    "title": "光程 OPL",
+    "plain": "光程是介质折射率乘几何路程：OPL=∫n ds；相位差 δ=2πΔ/λ。",
+    "formula": "$\\mathrm{OPL}=\\int n\\,ds,\\quad \\delta=\\frac{2\\pi}{\\lambda}\\Delta$",
+    "conditions": "同一频率；沿光线路径积分；真空 n=1。",
+    "why": "把介质中的波长变化折算成真空中的等效路程；费马原理/干涉都用它。",
+    "example": "薄膜、迈克尔逊、牛顿环、光栅都先写光程差。",
+    "pitfall": "光程≠几何路程；n 乘路程；不要再用介质中 λ 算相位。",
+    "hot": 5,
+    "related": [
+      "g_fermat",
+      "q_delta",
+      "w_phase"
+    ],
+    "tags": [
+      "光程",
+      "几何"
+    ]
+  },
+  {
+    "id": "g_fiber",
+    "ch": 1,
+    "kind": "model",
+    "title": "光纤/全反射传光",
+    "plain": "纤芯 n1>包层 n2；光线在界面全反射；数值孔径 NA=√(n1²−n2²)。",
+    "formula": "$\\mathrm{NA}=\\sqrt{n_1^2-n_2^2}$",
+    "conditions": "阶跃光纤、子午光线；界面全反射；n1>n2。",
+    "why": "全反射把光限制在纤芯；NA 决定可接收的最大入射角。",
+    "example": "2021/复习指导；旧站全反射。",
+    "pitfall": "不是所有入射光都在芯内全反射；NA 由 n1/n2；通信波段要低损耗。",
+    "hot": 3,
+    "related": [
+      "g_tir",
+      "g_snell"
+    ],
+    "tags": [
+      "光纤",
+      "全反射"
+    ]
+  },
+  {
+    "id": "g_sph_refrac",
+    "ch": 1,
+    "kind": "formula",
+    "title": "单球面折射",
+    "plain": "物方 n1、像方 n2、球面半径 R：n1/s+n2/s′=(n2−n1)/R。",
+    "formula": "$\\frac{n_1}{s}+\\frac{n_2}{s'}=\\frac{n_2-n_1}{R}$",
+    "conditions": "傍轴、单球面、物/像沿主光轴；R 符号按约定。",
+    "why": "球面边界相位匹配/折射定律的傍轴展开；两次球面合成薄透镜。",
+    "example": "水球/水中透镜/厚透镜的基础。",
+    "pitfall": "n1/n2 位置；R 符号；s/s′ 不能同时当正。",
+    "hot": 4,
+    "related": [
+      "g_lens",
+      "g_medium"
+    ],
+    "tags": [
+      "球面折射",
+      "几何"
+    ]
+  },
+  {
+    "id": "g_lensmaker",
+    "ch": 1,
+    "kind": "formula",
+    "title": "制镜者公式",
+    "plain": "薄透镜在空气中：1/f=(n−1)(1/R1−1/R2)；两侧介质不同用一般式。",
+    "formula": "$\\frac1f=(n-1)\\left(\\frac1{R_1}-\\frac1{R_2}\\right)$",
+    "conditions": "薄透镜、傍轴、两侧空气；R1/R2 符号约定。",
+    "why": "两个球面折射相加；厚度忽略。",
+    "example": "2021 Q11 凹透镜；2023 Q13 水中透镜。",
+    "pitfall": "水中 nL/n 不是空气；R 符号；厚透镜不能用。",
+    "hot": 4,
+    "related": [
+      "g_lens",
+      "g_medium"
+    ],
+    "tags": [
+      "制镜",
+      "焦距"
+    ]
+  },
+  {
+    "id": "i_wedge",
+    "ch": 3,
+    "kind": "model",
+    "title": "楔形膜/劈尖等厚干涉",
+    "plain": "薄膜厚度线性变化；同一条纹=相同厚度；条纹间距 L=λ/(2nα)（正入射）。",
+    "formula": "$L\\approx\\frac{\\lambda}{2n\\alpha}$",
+    "conditions": "薄楔、近正入射、α 小；反射光；半波损失另判。",
+    "why": "等厚干涉；厚度每变 λ/(2n) 差一个条纹。",
+    "example": "2023 Q16? 楔形膜；作业/复习指导。",
+    "pitfall": "α 是楔角；膜内 n；半波损失；不是所有楔形都等间距（大角）。",
+    "hot": 4,
+    "related": [
+      "i_thin",
+      "i_equal"
+    ],
+    "fig": "figs/fig16-thin-film.png",
+    "tags": [
+      "劈尖",
+      "等厚"
+    ]
+  },
+  {
+    "id": "i_equal",
+    "ch": 3,
+    "kind": "condition",
+    "title": "等倾 vs 等厚干涉",
+    "plain": "等倾：同一倾角 i 的光同一条纹（厚度均匀、面光源）；等厚：同一膜厚同一条纹（厚度变化、正入射）。",
+    "conditions": "薄膜；等倾看 i、等厚看 d；迈克尔逊/FP 常是等倾，牛顿/劈尖/楔形是等厚。",
+    "why": "2nd cos r 对 r 或 d 的依赖不同。",
+    "example": "牛顿环/楔形=等厚；迈克尔逊圆环=等倾。",
+    "pitfall": "牛顿环不是等倾；迈克尔逊不一定是等厚；看光源/膜厚。",
+    "hot": 4,
+    "related": [
+      "i_thin",
+      "i_wedge",
+      "i_michelson"
+    ],
+    "tags": [
+      "等倾",
+      "等厚"
+    ]
+  },
+  {
+    "id": "d_oblique_single",
+    "ch": 4,
+    "kind": "model",
+    "title": "斜入射单缝",
+    "plain": "入射角 θ0、衍射角 θ：a(sinθ±sinθ0)=mλ；正负号按两侧。",
+    "formula": "$a(\\sin\\theta\\pm\\sin\\theta_0)=m\\lambda$",
+    "conditions": "单缝、平面波斜入射、远场；θ/θ0 从法线量。",
+    "why": "缝上各点附加相位 kx sinθ0；衍射积分平移。",
+    "example": "作业第 1 组；旧站斜入射单缝。",
+    "pitfall": "斜入射的中央/零级不在θ=0；符号；能流。",
+    "hot": 3,
+    "related": [
+      "d_single",
+      "d_oblique_grating"
+    ],
+    "fig": "figs/fig1-slant-slit.png",
+    "tags": [
+      "斜入射",
+      "单缝"
+    ]
+  },
+  {
+    "id": "d_oblique_grating",
+    "ch": 4,
+    "kind": "formula",
+    "title": "斜入射光栅",
+    "plain": "d(sinθ±sinθ0)=mλ；斜入射改变级次分布。",
+    "formula": "$d(\\sin\\theta\\pm\\sin\\theta_0)=m\\lambda$",
+    "conditions": "光栅、平面波斜入射、远场；θ0 为入射角。",
+    "why": "相邻缝的附加相位 kd sinθ0；主极大条件。",
+    "example": "作业第 2 组；2023 Q17 正入射。",
+    "pitfall": "正负号；θ0 从法线；斜入射时缺级条件仍看 d/a。",
+    "hot": 3,
+    "related": [
+      "d_grating",
+      "d_oblique_single"
+    ],
+    "tags": [
+      "斜入射",
+      "光栅"
+    ]
+  },
+  {
+    "id": "d_fresnel_number",
+    "ch": 4,
+    "kind": "quantity",
+    "title": "菲涅耳数",
+    "plain": "N_F=a²/(λL)（孔径 a、距离 L）；N_F≫1 近场/菲涅耳，N_F≪1 远场/夫琅禾费。",
+    "formula": "$N_F=\\frac{a^2}{\\lambda L}$",
+    "conditions": "傍轴、均匀照明；a 为横向尺度/半径。",
+    "why": "二次相位是否可忽略；近场/远场判据。",
+    "example": "圆孔/半波带；2023 Q14。",
+    "pitfall": "a 是半径还是直径；L 是距离；不是波带片 N。",
+    "hot": 3,
+    "related": [
+      "d_fraun",
+      "d_zone"
+    ],
+    "tags": [
+      "菲涅耳数",
+      "衍射"
+    ]
+  },
+  {
+    "id": "d_zone_foci",
+    "ch": 4,
+    "kind": "model",
+    "title": "波带片次焦点",
+    "plain": "波带片主焦点 f；次焦点 f/3、f/5、f/7…；级次越高越弱。",
+    "formula": "$f_m=\\frac{f}{2m-1}\\quad(m=1,2,\\dots)$",
+    "conditions": "波带片；主焦点 f；近轴；忽略吸收/相位。",
+    "why": "奇/偶带同相；更高阶的带片相位条件也满足。",
+    "example": "2023 Q14 X 射线波带片；2021 Q14 可见光。",
+    "pitfall": "次焦点不是 f/2；带数/相位；X 射线波带片。",
+    "hot": 4,
+    "related": [
+      "d_zone",
+      "d_xray"
+    ],
+    "lab": "zone",
+    "tags": [
+      "波带片",
+      "次焦点"
+    ]
+  },
+  {
+    "id": "p_fresnel_rhomb",
+    "ch": 5,
+    "kind": "model",
+    "title": "菲涅耳菱形/全反射相移",
+    "plain": "全反射时 s/p 分量相移不同；菲涅耳菱形让两次全反射产生 π/2 相移，等效四分之一波片。",
+    "conditions": "全反射、适当入射角/菱形；n；两次反射。",
+    "why": "全反射的 Fresnel 系数是复数；s/p 相位差。",
+    "example": "教材/复习指导；5 套期末不为主计算。",
+    "pitfall": "全反射也改变相位；不是“无相移”；角度/材料要匹配。",
+    "hot": 2,
+    "related": [
+      "g_tir",
+      "p_quarter"
+    ],
+    "tags": [
+      "全反射",
+      "相移"
+    ]
+  },
+  {
+    "id": "p_stokes",
+    "ch": 5,
+    "kind": "math",
+    "title": "Stokes 参量",
+    "plain": "S0=I0；S1,S2,S3 描述偏振；自然光 S0=1,S1=S2=S3=0；线偏振 S3=0。",
+    "formula": "$\\vec S=(I,Q,U,V),\\quad S_0^2\\ge S_1^2+S_2^2+S_3^2$",
+    "conditions": "准单色、平面波；偏振态统计；S3 为圆偏振。",
+    "why": "把偏振态/强度/偏振度统一描述；Jones 是相干特例。",
+    "example": "偏振光强/偏振度；教材扩展。",
+    "pitfall": "S0 是总强度不是分量；自然光/部分偏振；S3 符号看旋向。",
+    "hot": 2,
+    "related": [
+      "p_natural",
+      "p_elliptic"
+    ],
+    "tags": [
+      "Stokes",
+      "偏振"
+    ]
+  },
+  {
+    "id": "me_quiz",
+    "ch": 0,
+    "kind": "method",
+    "title": "16 题小测怎么用",
+    "plain": "先闭卷 16 题；错题记“我以为/实际是/触发词”；隔天只重做错题；再回字典看对应词条。",
+    "conditions": "小测覆盖 2021/22/23/25；不代表整卷；不是背答案。",
+    "why": "快速暴露模型/条件判断；错题本。",
+    "example": "每天 10–15 分钟；D5/D11 各一次。",
+    "pitfall": "只看答案不重做；把 16 题当全部；不要抄解释。",
+    "hot": 5,
+    "related": [
+      "me_err",
+      "me_review"
+    ],
+    "tags": [
+      "方法",
+      "小测"
+    ]
+  },
+  {
+    "id": "f_4f_filter",
+    "ch": 8,
+    "kind": "model",
+    "title": "4f 系统滤波",
+    "plain": "频谱面放光阑：低通/高通/带通；物=FT→滤波→逆FT→像；卷积/相关。",
+    "formula": "$U_{\\rm out}=\\mathcal F^{-1}\\{H(f_x,f_y)\\mathcal F\\{U_{\\rm in}\\}\\}$",
+    "conditions": "薄透镜、傍轴、4f 结构；相干照明；滤波器 H。",
+    "why": "频域乘法=空域卷积；高频对应边缘/细节。",
+    "example": "作业第 5/6 组；4f 低频。",
+    "pitfall": "4f 是两次 FT；频率坐标 u=x/(λf)；滤波后倒像/相位。",
+    "hot": 2,
+    "related": [
+      "f_4f",
+      "f_conv"
+    ],
+    "fig": "figs/fig17-4f-system.png",
+    "tags": [
+      "4f",
+      "滤波"
+    ]
+  },
+  {
+    "id": "i_fp_peak",
+    "ch": 3,
+    "kind": "formula",
+    "title": "FP 透射峰/Airy 函数",
+    "plain": "透射率 T=1/[1+F sin²(δ/2)]，F=4R/(1−R)²；高反射→细锐峰；δ=2π·2nh cos i/λ。",
+    "formula": "$T=\\frac1{1+F\\sin^2(\\delta/2)},\\quad F=\\frac{4R}{(1-R)^2}$",
+    "conditions": "无损平行平面腔、高反射；R 为强度反射率；δ 为相邻光束相位差。",
+    "why": "多光束干涉振幅求和；Airy 函数；F 越大越锐。",
+    "example": "2023 Q16、2024 Q13、2025 Q15。",
+    "pitfall": "R 是强度反射率；δ 是相位不是光程；T 峰=1（无损）。",
+    "hot": 4,
+    "related": [
+      "i_fp",
+      "i_fsr",
+      "i_filter"
+    ],
+    "tags": [
+      "FP",
+      "Airy"
+    ]
   }
 ];
